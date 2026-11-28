@@ -1,63 +1,71 @@
-# Uni Attendance - Proper Project (Vanilla JS, No Framework)
+# Uni Attendance
 
-## Why Vanilla JS (not Next.js/Tailwind) for YOU
-You already know Node + CSS + Vanilla JS. Next.js would add build steps, server, and learning stress.
-This project is:
-- **Fast:** No build, no framework. Opens instantly. Pagination handles 10,000 students.
-- **Offline:** Works without internet after first load. Uses localStorage.
-- **No DB stress:** No MongoDB, no SQL. Departments = keys in one JSON object.
+A lightweight, offline-first university attendance management system built with pure HTML, CSS, and Vanilla JavaScript. Designed to handle large student lists (10,000+ records) seamlessly in the browser without requiring a backend server, database, or build tools..
 
-## Project Structure - Learn one file at a time
-1. `index.html` - Layout + school colours
-2. `css/style.css` - All your school colours as CSS variables (from website)
-3. `js/storage.js` - How we save without DB
-4. `js/pdf.js` - How PDF is built: logo watermark + heading (Dept, Course, Date)
-5. `js/app.js` - Main logic: departments, students, sessions, auto-save
+## Features
+1. `Zero Dependencies & No Build Step:` Built strictly with Vanilla JS, HTML5, and CSS3 for instant loading and easy maintenance.
+2. `Offline-First Storage:` Uses localStorage to store departments, student rosters, and active attendance sessions locally without an internet connection.
+3. `High Performance:` Built-in pagination smoothly manages up to 10,000+ student records without UI lag
+4. `Custom Branded PDF Exports:` Generates clean, printable attendance sheets featuring your institution's header details, course info, session date, and a subtle background logo watermark.
+5. `Smart Memory Management:` Automatically clears temporary session drafts once a PDF is exported while retaining session counts to keep browser storage lightweight.
+6. `JSON Data Backup:` Export and restore full application data anytime via JSON files.
 
-## School Logo on PDF - IMPORTANT
-1. Get your school logo PNG (transparent background is best)
-2. Rename it to `logo.png`
-3. Put it in `assets/logo.png` (replace the placeholder)
-4. Done. PDF will use it as faint watermark background + it will show in heading.
-If logo is missing, PDF still works, just without watermark.
+## Project Structure
 
-## PDF Heading - What you asked for
-Top of PDF:
-- School Name (from input)
-- Department (e.g. Mathematics)
-- Course Name (e.g. MTH 201) - you type it when starting session
-- Date - you pick it
-- Logo watermark behind table (opacity 0.08 so it's readable)
+├── index.html          # Main application layout and structure
+├── css/
+│   └── style.css       # Custom styling and institution theme variables
+├── js/
+│   ├── storage.js      # LocalStorage state management and JSON backup logic
+│   ├── pdf.js          # PDF generation, headers, and watermark rendering
+│   └── app.js          # Core UI logic, pagination, and session auto-save
+└── assets/
+    └── logo.png        # Institution logo used in PDF headers and watermarks
 
-## How to run locally
-Option A (simplest, no Node needed):
-- Double-click `index.html` - but PDF logo may be blocked by browser. Better use server.
+## Getting Started
+Because browsers restrict loading local image assets (like `logo.png` for PDF watermarks) over the `file://` protocol, it is recommended to run the app through a local development server.
 
-Option B (with Node, recommended):
+## Running Locally
+1. # Clone the repository:
+```bash
+git https://github.com/Toyse-dev/fuadsi_students_attendance.git
+cd fuadsi_attendance_program"
+```
+
+2. # Start a local server using Node (`npx`) or VS Code Live Server.
 ```bash
 npx serve .
-# or
-node -e "require('http').createServer((req,res)=>{let f=req.url==='/'?'index.html':req.url.slice(1); require('fs').readFile(f,(e,d)=>{if(e){res.writeHead(404);res.end()}else{res.end(d)}})}).listen(3000,()=>console.log('http://localhost:3000'))"
 ```
-Open http://localhost:3000
 
-## Deploy FREE (pick one)
-- **Vercel:** `npm i -g vercel` -> `vercel` -> deploy. Free.
-- **Netlify Drop:** Drag this folder to app.netlify.com/drop
-- **Cloudflare Pages:** Connect GitHub, free.
-- **GitHub Pages:** Push to GitHub, enable Pages.
+3. # Open `http://localhost:3000` in your browser
 
-## Memory Management
-- After PDF download, draft session is deleted (`draft=null`).
-- Only history count is kept, not full list. That's how we free memory.
-- Backup: Export Backup JSON button saves everything if you want.
+## Customization
 
-## Next steps for you (do in order)
-1. Upload your real logo.png and test PDF
-2. Add your real department + 5 real students, do a test session
-3. Show class rep, get feedback
-4. Later: Add IndexedDB for 50k+ students, or Supabase if you need multi-phone sync.
+## Adding Your Institution Logo
 
-## Colours used (from your school site)
---primary: rgb(14,79,14) #0E4F0E
---topbar-bg #333333, --header-bg #FFFFFF, --logo-text #106010, --link #106010, --link-hover #eb7343, --footer-bg #171717
+1. Prepare your logo as a transparent .png file.
+2. Rename it to logo.png and place it inside the `assets/` directory (`assets/logo.png`).
+3. The logo will automatically appear at the top of generated PDFs and as a faint watermark (`0.08` opacity) behind the attendance table. (If omitted, PDFs will still generate cleanly without the image).
+
+## Theme Colors
+Brand colors are defined as CSS variables at the top of `css/style.css` and can be adjusted to match any institution:
+```bash
+# CSS
+--primary: #0E4F0E;
+--logo-text: #106010;
+--link: #106010;
+--link-hover: #eb7343;
+--topbar-bg: #333333;
+--header-bg: #FFFFFF;
+--footer-bg: #171717;
+```
+
+## Deployment
+Since this is a static web application, it can be hosted for free on any static site provider:
+• GitHub Pages: Go to repository Settings > Pages, select the `main` branch, and save.
+• Vercel: Run `npx vercel` in the project root directory.
+• Netlify / Cloudflare Pages: Connect this GitHub repository for automatic deployments on every push.
+
+## Roadmap
+• [ ] Migrate storage to IndexedDB to support 50,000+ student records.
+• [ ] Optional Supabase integration for multi-device cloud synchronization.
