@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>FUADSI Attendance - Fast, Offline, No DB</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <div class="topbar">
+      <span>FUADSI Attendance System</span>
+      <span>Offline • Fast • No Database Stress</span>
+    </div>
+    <header>
+      <div class="logo">FUADSI<span>Attendance</span></div>
+      <nav>
+        <a class="active" href="#">Departments</a>
+        <a href="#students">Students</a>
+        <a href="#sessions">Sessions</a>
+      </nav>
+    </header>
+    <main>
+  <div class="card"><h1 style="margin:0;color:#0E4F0E">Take attendance in 2 minutes.</h1><p>No more paperwork stress → calls names → checks boxes → downloads PDF.</p>
+    <p style="margin: 0 0 12px; color: #0E4F0E; font-weight: 700">
+      Federal University of Agriculture and Development Studies, Iragbiji (FUADSI)
+    </p>
+  <div class="grid"><div><label>New Department</label><input id="newDeptName" placeholder="e.g. Mathematics"><input id="newDeptPass" placeholder="Rep Passcode e.g. MTH1234"><button class="btn" onclick="createDept()">+ Create Department</button></div>
+  <div><h3>How it works</h3><ol><li>Create department → add students (or paste CSV)</li><li>Start session → enter Course Name + Date</li><li>Tick present → auto-saved</li><li>Finish → PDF downloads → session deleted to free memory</li></ol><button class="btn secondary" onclick="exportBackup()">⬇ Export Backup JSON</button></div></div></div>
+
+  <div id="deptList"></div>
+
+  <div id="deptView" class="card" style="display:none">
+    <h2 id="deptTitle">Department</h2>
+    <div class="grid">
+      <div><h3>Add Student</h3><label>Full Name</label><input id="stuName" placeholder="Toyib Olayonwa"><label>JAMB Reg Number</label><input id="stuReg" placeholder="e.g. 2024/12345"><label>Phone (optional)</label><input id="stuPhone" placeholder="080..."><button class="btn" onclick="addStudent()">Add Student</button>
+      <hr><h3>Bulk Import (paste CSV)</h3><textarea id="csvInput" rows="4" placeholder="Toyib Olayonwa,2024/12345,08012345678
+Adaeze Okafor,2024/12346,080..."></textarea><button class="btn secondary" onclick="importCSV()">Import CSV</button></div>
+      <div><h3>Start Attendance Session</h3><label>Course Name (goes on PDF heading)</label><input id="courseName" placeholder="e.g. MTH 201 - Calculus"><label>Date (goes on PDF heading)</label><input id="sessionDate" type="date"><button class="btn" onclick="startSession()">▶ Start / Resume Session</button>
+      <div id="sessionArea" style="display:none; margin-top:14px"><div class="progress"><div id="progressBar"></div></div><p id="progressText"></p><label>Search student to call out</label><input id="searchInput" placeholder="Search name or reg..." oninput="onSearch()"></div></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>S/N</th><th>Name</th><th>JAMB Reg</th><th>Phone</th><th>Present?</th><th>Action</th></tr></thead><tbody id="studentTable"></tbody></table></div>
+    <div style="display: flex; gap: 10px; align-items: center; margin-top:12px"><button class="btn secondary" onclick="prevPage()">← Prev</button><span id="pageInfo"></span><button class="btn secondary" onclick="nextPage()">Next →</button><button class="btn orange" style="margin-left:auto" onclick="finishAndDownload()">⬇ Finish & Download PDF (then delete)</button></div>
+  </div>
+</main>
+<footer><p>&copy; <span id="year"></span> Toyse-dev All rights reserved <a href="#">Help</a></p></footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+<script type="module" src="js/app.js"></script>
+</body></html>
