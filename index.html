@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>FUADSI Attendance - Fast, Offline, No DB</title>
+    <title>FUADSI Attendance - Fast, Offline</title>
     <link rel="stylesheet" href="css/style.css">
   </head>
   <body>
     <div class="topbar">
       <span>FUADSI Attendance System</span>
-      <span>Offline • Fast • No Database Stress</span>
+      <span>Fast • No paperwork stress</span>
     </div>
     <header>
       <div class="logo">FUADSI<span>Attendance</span></div>
@@ -32,10 +32,10 @@
   <div id="deptView" class="card" style="display:none">
     <h2 id="deptTitle">Department</h2>
     <div class="grid">
-      <div><h3>Add Student</h3><label>Full Name</label><input id="stuName" placeholder="Toyib Olayonwa"><label>JAMB Reg Number</label><input id="stuReg" placeholder="e.g. 2024/12345"><label>Phone (optional)</label><input id="stuPhone" placeholder="080..."><button class="btn" onclick="addStudent()">Add Student</button>
-      <hr><h3>Bulk Import (paste CSV)</h3><textarea id="csvInput" rows="4" placeholder="Toyib Olayonwa,2024/12345,08012345678
-Adaeze Okafor,2024/12346,080..."></textarea><button class="btn secondary" onclick="importCSV()">Import CSV</button></div>
-      <div><h3>Start Attendance Session</h3><label>Course Name (goes on PDF heading)</label><input id="courseName" placeholder="e.g. MTH 201 - Calculus"><label>Date (goes on PDF heading)</label><input id="sessionDate" type="date"><button class="btn" onclick="startSession()">▶ Start / Resume Session</button>
+      <div><h3>Add Student</h3><label>Full Name</label><input id="stuName" placeholder="Toyib Olayonwa"><label>JAMB Reg Number</label><input id="stuReg" placeholder="e.g. 2026..."><label>Phone (optional)</label><input id="stuPhone" placeholder="080..."><button class="btn" onclick="addStudent()">Add Student</button>
+      <hr><h3>Bulk Import (paste CSV)</h3><textarea id="csvInput" rows="4" placeholder="Toyib Olayonwa,2026...,08012345678
+Akinbo Joshua,2026...,080..."></textarea><button class="btn secondary" onclick="importCSV()">Import CSV</button></div>
+      <div><h3>Start Attendance Session</h3><label>Course Name</label><input id="courseName" placeholder="e.g. MTH 201"><label>Date</label><input id="sessionDate" type="date"><button class="btn" onclick="startSession()">▶ Start / Resume Session</button>
       <div id="sessionArea" style="display:none; margin-top:14px"><div class="progress"><div id="progressBar"></div></div><p id="progressText"></p><label>Search student to call out</label><input id="searchInput" placeholder="Search name or reg..." oninput="onSearch()"></div></div>
     </div>
     <div class="table-wrap"><table><thead><tr><th>S/N</th><th>Name</th><th>JAMB Reg</th><th>Phone</th><th>Present?</th><th>Action</th></tr></thead><tbody id="studentTable"></tbody></table></div>
