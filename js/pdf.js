@@ -1,6 +1,5 @@
 // pdf.js - Generates PDF with school logo as watermark background
 // Uses window.print + printable HTML so it works offline, no heavy library.
-// Logo: put your school logo at assets/logo.png - it will be used as watermark
 export function buildPrintableHTML({schoolName, dept, courseName, date, students, presentSet, logoDataUrl}){
   const rows = students.map((s,i)=>{
     const present = presentSet.has(s.reg) ? 'Present' : 'Absent';
