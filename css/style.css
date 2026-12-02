@@ -193,3 +193,54 @@ footer a {color:
   var(--footer-link);
   text-decoration: none
 }
+
+
+/* Action icons - using your school colours */
+.action-cell{
+  white-space: nowrap; /* This is the fix - stops stacking on small screens */
+}
+.icon-btn{
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #E3E7E3;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  margin-right: 6px;
+  transition: all .15s;
+}
+.icon-btn svg{
+  width: 18px;
+  height: 18px;
+}
+
+/* Edit = your school green */
+.icon-btn.edit{
+  color: #106010;
+  border-color: #C8E6C9;
+  background: #EAF5EA;
+}
+.icon-btn.edit:hover{
+  background: #106010;
+  color: #fff;
+}
+
+/* Delete = your link-hover orange / red for danger */
+.icon-btn.delete{
+  color: #C62828;
+  border-color: #FFCCBC;
+  background: #FFF1EE;
+}
+.icon-btn.delete:hover{
+  background: #C62828;
+  color: #fff;
+}
+
+/* On very small phones, keep table scrollable, don't squeeze */
+@media(max-width: 700px){
+  .table-wrap{ overflow-x: auto; }
+  table{ min-width: 620px; }
+}
