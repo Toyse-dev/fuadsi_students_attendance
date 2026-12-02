@@ -1,5 +1,5 @@
-import { loadDB, saveDB } from './storage.js';
-import { downloadPDF } from './pdf.js';
+import { loadDB, saveDB } from './storage.js?v=3';
+import { downloadPDF } from './pdf.js?v=3';
 
 const SCHOOL_NAME = "Federal University of Agriculture and Development Studies, Iragbiji (FUADSI)";
 

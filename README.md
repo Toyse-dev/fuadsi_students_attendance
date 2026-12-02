@@ -80,3 +80,6 @@ Since this is a static web application, it can be hosted for free on any static 
 
 * [ ] Migrate storage to **IndexedDB** to support 50,000+ student records.
 * [ ] Optional **Supabase** integration for multi-device cloud synchronization.
+
+<!-- I WILL ADD THIS LATER WHEN I STOP CHANGING CODE: Cache-Control = "public, max-age=31536000, immutable" -->
+<!-- Adding it to netlify.toml for NETLIFY to Keep this JS/CSS for 1 year, and don't ever check for a new version. -->
